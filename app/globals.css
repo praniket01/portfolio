@@ -18,7 +18,15 @@
     --foreground: #ededed;
   }
 } */
+.bg-light-gradient {
+  background: rgb(192, 238, 146);
+  color: rgb(57, 26, 26);
+}
 
+.bg-dark-gradient {
+  background: rgb(96, 55, 96);
+  color: aliceblue;
+}
 body {
   background: var(--background);
   color: var(--foreground);

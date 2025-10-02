@@ -1,14 +1,22 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+"use client";
+
+import { useTheme } from "next-themes";
+import {  ustThemeContext } from "./context/ThemeContext";
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import { ThemeProvider } from "@/providers/theme-provider";
+import Navbar from "@/components/Navbar";
+import {ThemeProvider} from "@/app/context/ThemeContext"
 
-
-export const metadata: Metadata = {
-  title: "Praniket Bodke - Portfolio",
-  description: "Personal portfolio website built with Next.js",
-};
+function ThemeWrapper({ children }: { children: React.ReactNode }) {
+  const { theme, systemTheme } = useTheme();
+  const {navbarBg} = ustThemeContext();
+  return (
+    <main suppressHydrationWarning
+      className={`min-h-screen transition-colors duration-300 ${navbarBg}`}
+    >
+      {children}
+    </main>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -16,12 +24,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning={true}>
-      <body className="transition-colors duration-500 bg-light-gradient dark:bg-dark-gradient min-h-screen"
-      >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Navbar />
-          <main className="pt-16">{children}</main>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <ThemeProvider>
+          <ThemeWrapper>
+            <Navbar />
+            <main className="mt-26">
+              {children}
+            </main>
+          </ThemeWrapper>
         </ThemeProvider>
       </body>
     </html>

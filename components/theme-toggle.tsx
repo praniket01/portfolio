@@ -1,30 +1,41 @@
-import { useTheme } from 'next-themes';
-import React, { useEffect, useState } from 'react'
+"use client";
+
+import { useTheme } from "next-themes";
+import { ustThemeContext } from "@/app/context/ThemeContext";
 import { Sun, Moon } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 const ThemeToggle = () => {
-    const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+  const { theme, setTheme, systemTheme } = useTheme();
+  const { navbarBg,setNavbarBg } = ustThemeContext(); 
+  const [mounted, setMounted] = useState(false);
 
-    useEffect(() => {
-        setMounted(true);
-    }, [])
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-    if (!mounted) return null;
+  if (!mounted) return null;
 
-    return (
-        <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            {
-                theme == "dark" ? (
-                    <Sun className='h-[1.2rem] w-[1.2rem]' />
-                ) : (
-                    <Moon className='h-[1.2rem] w-[1.2rem]' />
-                )
-            }
-            <span className='sr-only'></span>
-        </button>
-    )
-}
+  // resolve actual theme
 
-export default ThemeToggle
+  const themeclick = () => {
+    if(navbarBg == "bg-light-gradient") setNavbarBg("bg-dark-gradient")
+      else setNavbarBg("bg-light-gradient");
+
+  }
+  return (
+    <button
+      onClick={themeclick}
+      className={`p-2 rounded-full transition-colors duration-300 hover:bg-white/20 dark:hover:bg-black/20`}
+    >
+      {navbarBg === "bg-dark-gradient" ? (
+        <Sun className="h-5 w-5 text-yellow-400" />
+      ) : (
+        <Moon className="h-5 w-5 text-purple-600" />
+      )}
+      <span className="sr-only">Toggle Theme</span>
+    </button>
+  );
+};
+
+export default ThemeToggle;
