@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import CustomFooter from "@/components/footer";
 import { ustThemeContext } from "./context/ThemeContext";
 
 export default function Home() {
-  const [showHeading, setShowHeading] = useState(false);
-  const { theme } = useTheme();
-  const {navbarBg} = ustThemeContext();
   const [mounted, setMounted] = useState(false);
-  const [showParagraph,setShowParagraph] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+
+  const { navbarBg } = ustThemeContext();
+  const { theme } = useTheme();
+  const textColor = navbarBg === "bg-light-gradient" ? "text-gray-900" : "text-cyan-100"
 
   const paragraphs = [
     "I am a Software Developer with a passion for building scalable and efficient web applications. I specialize in Web Development, and I thrive on creating seamless user experiences combined with clean, maintainable code.",
@@ -22,42 +24,41 @@ export default function Home() {
 
   useEffect(() => {
     if (mounted) {
-      const timer = setTimeout(() => {setShowHeading(true); setShowParagraph(true)}, 800);
+      const timer = setTimeout(() => setShowContent(true), 500);
       return () => clearTimeout(timer);
     }
   }, [mounted]);
 
-  if (!mounted) return null; 
+  if (!mounted) return null;
 
-
-
-  const textColor = navbarBg === "bg-light-gradient" ? "text-gray-900" : "text-white";
+  // const textColor = navbarBg === "bg-light-gradient" ? "text-gray-900" : "text-white";
 
   return (
-    <section className={`min-h-screen pt-20 px-4 sm:px-6 lg:px-8`}>
-      <div className={`max-w-4xl mx-auto ${textColor} space-y-8`}>
+    <section className={`min-h-screen pt-20 px-4 sm:px-6 lg:px-8 transition-colors duration-300`}>
+      <div className={`max-w-4xl mx-auto space-y-8 mb-10 `}>
         {/* Heading */}
         <h1
-          className={`text-4xl md:text-5xl font-extrabold mb-4 transform transition-all duration-700 ${
-            showHeading ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
+          className={`text-4xl md:text-5xl font-extrabold mb-4 transform transition-all duration-700 ${showContent ? "opacity-100 translate-x-0" : "-translate-x-20 opacity-0"
+            } ${textColor} mb-10`}
         >
           Hello All 👋
         </h1>
 
+
         {/* Paragraphs */}
-        {showParagraph && paragraphs.map((text, i) => (
+        {paragraphs.map((text, i) => (
           <p
             key={i}
-            className={`text-lg md:text-xl leading-relaxed transform transition-all duration-600 ${
-              showHeading ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-            }`}
+            className={`text-lg md:text-xl leading-relaxed transform transition-all duration-600 ${showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+              }`}
             style={{ transitionDelay: `${i * 10}ms` }}
           >
             {text}
           </p>
         ))}
       </div>
+        <CustomFooter />
     </section>
+   
   );
 }

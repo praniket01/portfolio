@@ -33,7 +33,7 @@ export default function RootLayout({
           <ThemeWrapper>
             <Navbar />
             <main className="mt-26">{children}</main>
-            <CustomFooter />
+            
           </ThemeWrapper>
         </ThemeProvider>
       </body>
