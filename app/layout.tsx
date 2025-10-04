@@ -1,22 +1,25 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import {  ustThemeContext } from "./context/ThemeContext";
+import { ustThemeContext } from "./context/ThemeContext";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import {ThemeProvider} from "@/app/context/ThemeContext"
+import { ThemeProvider } from "@/app/context/ThemeContext";
+import CustomFooter from "@/components/footer";
 
 function ThemeWrapper({ children }: { children: React.ReactNode }) {
-  const { theme, systemTheme } = useTheme();
-  const {navbarBg} = ustThemeContext();
+  const { navbarBg } = ustThemeContext();
+  const textcolor = navbarBg === "bg-light-gradient" ? "text-gray-900" : "text-white";
   return (
-    <main suppressHydrationWarning
-      className={`min-h-screen transition-colors duration-300 ${navbarBg}`}
+    <main
+      suppressHydrationWarning
+      className={`min-h-screen transition-colors ${navbarBg} ${textcolor}`}
     >
       {children}
     </main>
   );
 }
+
 
 export default function RootLayout({
   children,
@@ -29,9 +32,8 @@ export default function RootLayout({
         <ThemeProvider>
           <ThemeWrapper>
             <Navbar />
-            <main className="mt-26">
-              {children}
-            </main>
+            <main className="mt-26">{children}</main>
+            <CustomFooter />
           </ThemeWrapper>
         </ThemeProvider>
       </body>

@@ -18,9 +18,9 @@ export default function Navbar() {
     const {navbarBg} = ustThemeContext();
 
     return (
-        <nav className={`w-full shadow-md fixed top-0 left-0 ${navbarBg}`}>
-            <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-26">
-                <Link href="/" className="text-4xl">Praniket Bodke</Link>
+        <nav className={`w-full z-2 shadow-md fixed top-0 left-0 ${navbarBg}`}>
+            <div className="max-w-7xl mx-auto px-8 flex justify-between items-center h-26">
+                <Link href="/" className="text-5xl">Praniket Bodke</Link>
 
                 <div className="flex items-center space-x-6">
                     <div className="hidden md:flex space-x-6 ">
