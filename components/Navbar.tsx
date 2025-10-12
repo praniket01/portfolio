@@ -7,7 +7,7 @@ import { ustThemeContext } from "@/app/context/ThemeContext";
 
 const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Education", path: "/education" },
+    { name: "Work", path: "/work" },
     { name: "Projects", path: "/projects" },
     { name: "Experience", path: "/experience" },
     { name: "Contact", path: "/contact" }

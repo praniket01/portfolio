@@ -27,11 +27,11 @@ const ThemeToggle = () => {
   return (
     <Switch
       onClick={themeclick}
-      startIcon={<SunIcon className="h-8 w-5"/>}
-      endIcon={<Moon className="h-8 w-5"/>}
-      className={`transition-colors duration-300 p-1`}
+      startIcon={<SunIcon />}
+      endIcon={<Moon/>}
+      // className={` duration-300 p-1`}
     >
-      <span className="sr-only">Toggle Theme</span>
+      {/* <span className="sr-only">Toggle Theme</span> */}
     </Switch>
   );
 };
