@@ -1,15 +1,26 @@
+
 @import "tailwindcss";
 
 :root {
-  /* --background: #ffffff;  */
-  /* /* --foreground: #171717; */
+  --background: #F5F4EF;
+  --foreground: #292A27;
+  --accent: #687C65;
+  --border: #DFDFD5;
 }
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 @theme inline {
@@ -19,23 +30,37 @@ body {
   --font-mono: var(--font-geist-mono);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */
+/* Light Theme */
 .bg-light-gradient {
-  background: rgb(220, 244, 197);
-  color: rgb(57, 26, 26);
+  background: #F5F4EF;
+  color: #292A27;
 }
 
+/* Dark Theme */
 .bg-dark-gradient {
-  background: rgb(63, 35, 63);
-  color: aliceblue;
+  background: #171B19;
+  color: #E8ECE8;
 }
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* Selection */
+::selection {
+  background: #A5B89F;
+  color: #171B19;
+}
+
+/* Smooth interactions */
+a,
+button {
+  transition: all 0.25s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
